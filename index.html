@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Masaurhi Bazaar | अब मसौढ़ी का बाजार, आपके मोबाइल में</title>
+<style>
+:root{--green:#075b3b;--orange:#f28c28;--ink:#18231e;--muted:#66736c;--bg:#f5f7f5}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:#fff;position:sticky;top:0;z-index:5;box-shadow:0 2px 12px #0001}
+.top{max-width:1150px;margin:auto;padding:12px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{font-weight:900;color:var(--green);font-size:22px;white-space:nowrap}.logo span{color:var(--orange)}
+.location{font-size:12px;color:var(--muted)}.search{flex:1;min-width:180px;display:flex}.search input{width:100%;padding:12px;border:1px solid #dce4de;border-radius:9px 0 0 9px;font-size:15px}.search button{border:0;background:var(--orange);color:white;padding:0 16px;border-radius:0 9px 9px 0;font-weight:bold}
+.nav{display:flex;gap:10px}.nav button{border:0;background:#edf4ef;padding:10px 12px;border-radius:8px;font-weight:bold;color:var(--green)}
+main{max-width:1150px;margin:auto;padding:18px 16px}.hero{background:linear-gradient(110deg,#064d33,#0c8051);color:white;border-radius:18px;padding:30px 24px;display:flex;align-items:center;justify-content:space-between;gap:15px;min-height:190px}.hero h1{font-size:clamp(26px,5vw,42px);margin:0 0 10px}.hero p{margin:0 0 18px;color:#e2f3e9}.hero .cta{background:var(--orange);color:white;border:0;padding:12px 18px;border-radius:9px;font-weight:bold}.hero-bag{font-size:76px}
+h2{font-size:21px;margin:25px 0 13px}.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:10px}.cat{background:white;border:1px solid #e8eee9;border-radius:12px;padding:14px 8px;text-align:center;cursor:pointer;font-weight:bold}.cat b{display:block;font-size:27px;margin-bottom:6px}.cat.active{border:2px solid var(--orange);background:#fff8ef}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.toolbar select{padding:9px;border:1px solid #dce4de;border-radius:8px;background:white}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:14px}.card{background:white;border:1px solid #e8eee9;border-radius:13px;overflow:hidden}.pic{height:145px;background:#eef3ef;display:flex;align-items:center;justify-content:center;font-size:48px;color:#8aa092}.pic img{width:100%;height:100%;object-fit:cover}.info{padding:12px}.info h3{font-size:15px;margin:0 0 6px}.price{font-weight:900;color:var(--green);font-size:18px}.seller{font-size:12px;color:var(--muted);margin:5px 0 10px}.add{width:100%;border:0;background:var(--orange);color:white;padding:10px;border-radius:8px;font-weight:bold}
+.panel{background:white;border:1px solid #e5ebe6;border-radius:14px;padding:16px;margin-top:20px}.hidden{display:none!important}.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.field{display:flex;flex-direction:column;gap:5px}.field label{font-size:13px;font-weight:bold}.field input,.field select,.field textarea{width:100%;padding:11px;border:1px solid #d7e0d9;border-radius:8px;font:inherit}.primary{background:var(--green);color:white;border:0;padding:11px 16px;border-radius:8px;font-weight:bold;cursor:pointer}.secondary{background:#edf4ef;color:var(--green);border:0;padding:10px 13px;border-radius:8px;font-weight:bold;cursor:pointer}.danger{background:#a52a2a;color:white;border:0;padding:8px 10px;border-radius:7px}
+#cartItems .row,.orderrow{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid #edf0ed;padding:10px 0}.small{font-size:12px;color:var(--muted)}.notice{padding:10px;border-radius:8px;background:#fff4e5;color:#75430a;font-size:13px;margin:10px 0}.success{background:#e8f6ed;color:#145a32}.footer{margin-top:35px;background:#073f2b;color:white;padding:25px 16px;text-align:center}.footer a{color:#ffd19c}
+@media(max-width:600px){.top{gap:8px}.logo{width:100%}.nav{width:100%;justify-content:space-between}.hero{padding:23px 18px}.hero-bag{font-size:55px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pic{height:120px}}
+</style>
+</head>
+<body>
+<header><div class="top">
+ <div><div class="logo">🛍️ MASAURHI <span>BAZAAR</span></div><div class="location">📍 Deliver to: Masaurhi, Bihar</div></div>
+ <div class="search"><input id="search" placeholder="सामान खोजें... जैसे चावल, मोबाइल, पंखा"><button onclick="renderProducts()">खोजें</button></div>
+ <div class="nav"><button onclick="showPanel('cartPanel')">🛒 Cart (<span id="cartCount">0</span>)</button><button onclick="showPanel('sellerPanel')">Seller</button><button onclick="showPanel('adminPanel')">Admin</button></div>
+</div></header>
+<main>
+<section class="hero"><div><h1>मसौढ़ी का अपना ऑनलाइन बाजार</h1><p>घर बैठे खरीदारी करें, स्थानीय दुकानों से सामान मंगाएं।</p><button class="cta" onclick="document.getElementById('productsTitle').scrollIntoView({behavior:'smooth'})">अभी खरीदारी करें</button></div><div class="hero-bag">🛍️</div></section>
+<h2>Shopping Categories</h2><div class="cats" id="categories"></div>
+<div class="toolbar"><h2 id="productsTitle">लोकप्रिय प्रोडक्ट्स</h2><select id="sort" onchange="renderProducts()"><option value="">Sort: Default</option><option value="low">कम कीमत पहले</option><option value="high">ज्यादा कीमत पहले</option></select></div>
+<div class="grid" id="products"><p>प्रोडक्ट लोड हो रहे हैं...</p></div>
+
+<section class="panel hidden" id="cartPanel"><div class="toolbar"><h2>आपका Cart</h2><button class="secondary" onclick="hidePanels()">बंद करें</button></div><div id="cartItems"></div><h3 id="total">कुल: ₹0</h3><h3>Delivery Details</h3>
+<div class="formgrid">
+<div class="field"><label>पूरा नाम *</label><input id="cName" required></div><div class="field"><label>मोबाइल नंबर *</label><input id="cPhone" inputmode="numeric" maxlength="10"></div>
+<div class="field"><label>गांव / मोहल्ला *</label><input id="cArea"></div><div class="field"><label>पूरा पता *</label><input id="cAddress"></div>
+<div class="field"><label>Payment Method</label><select id="payment"><option>Cash on Delivery</option><option>UPI (दुकानदार से पुष्टि के बाद)</option></select></div>
+</div><div class="notice">अभी यह शुरुआती संस्करण है। UPI भुगतान वेबसाइट पर अपने-आप verify नहीं होता; ऑर्डर की पुष्टि दुकानदार/एडमिन करेगा।</div><button class="primary" onclick="placeOrder()">ऑर्डर कन्फर्म करें</button><p id="checkoutMsg"></p></section>
+
+<section class="panel hidden" id="sellerPanel"><div class="toolbar"><h2>Seller Dashboard – Product जोड़ें</h2><button class="secondary" onclick="hidePanels()">बंद करें</button></div>
+<div class="notice">अपना Seller PIN एडमिन से लें। प्रोडक्ट भेजने के बाद एडमिन की मंजूरी/जांच के बाद वेबसाइट पर दिखेगा।</div>
+<div class="formgrid"><div class="field"><label>Seller PIN *</label><input id="sPin" type="password"></div><div class="field"><label>दुकान का नाम *</label><input id="sShop"></div><div class="field"><label>मोबाइल नंबर *</label><input id="sPhone"></div><div class="field"><label>Product Name *</label><input id="pName"></div><div class="field"><label>Category *</label><select id="pCategory"></select></div><div class="field"><label>Price (₹) *</label><input id="pPrice" type="number" min="1"></div><div class="field"><label>Image URL (वैकल्पिक)</label><input id="pImage" placeholder="https://..."></div><div class="field"><label>Stock</label><input id="pStock" type="number" value="10"></div></div><p><button class="primary" onclick="addProduct()">प्रोडक्ट सबमिट करें</button></p><p id="sellerMsg"></p></section>
+
+<section class="panel hidden" id="adminPanel"><div class="toolbar"><h2>Admin Dashboard</h2><button class="secondary" onclick="hidePanels()">बंद करें</button></div>
+<div class="field"><label>Admin PIN</label><input id="aPin" type="password" style="max-width:300px"></div><p><button class="primary" onclick="loadOrders()">Orders देखें</button></p><div id="orders"></div></section>
+</main>
+<footer class="footer"><div class="logo" style="color:white">MASAURHI <span>BAZAAR</span></div><p>अब मसौढ़ी का बाजार, आपके मोबाइल में।</p><p>स्थानीय दुकानदारों को ऑनलाइन जोड़ने की एक पहल।</p><p>Customer Care: <a id="waLink" href="#" target="_blank">WhatsApp पर संपर्क करें</a></p><div class="small" style="color:#cce2d5">© <span id="year"></span> Masaurhi Bazaar</div></footer>
+<script>
+const API_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+const CATS = ["सभी","किराना","इलेक्ट्रॉनिक्स","कपड़े","फुटवियर","ब्यूटी","होम एंड किचन","इलेक्ट्रिकल","अन्य"];
+const ICONS = ["🛍️","🌾","📱","👕","👟","💄","🏠","🔌","📦"];
+let products=[], cart={};
+document.getElementById('year').textContent=new Date().getFullYear();
+document.getElementById('categories').innerHTML=CATS.map((c,i)=>`<div class="cat ${i===0?'active':''}" onclick="selectCategory('${c}',this)"><b>${ICONS[i]}</b>${c}</div>`).join('');
+document.getElementById('pCategory').innerHTML=CATS.slice(1).map(c=>`<option>${c}</option>`).join('');
+document.getElementById('waLink').href='https://wa.me/91XXXXXXXXXX?text='+encodeURIComponent('नमस्ते Masaurhi Bazaar, मुझे सहायता चाहिए।');
+let activeCategory='सभी';
+function selectCategory(c,el){activeCategory=c;document.querySelectorAll('.cat').forEach(x=>x.classList.remove('active'));el.classList.add('active');renderProducts()}
+function showPanel(id){hidePanels();document.getElementById(id).classList.remove('hidden');if(id==='cartPanel')renderCart();document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+function hidePanels(){['cartPanel','sellerPanel','adminPanel'].forEach(id=>document.getElementById(id).classList.add('hidden'))}
+async function api(action,data={}){if(API_URL.includes('PASTE_'))throw new Error('पहले index.html में Apps Script Web App URL सेट करें।');let r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,...data})});return await r.json()}
+async function loadProducts(){try{let r=await fetch(API_URL+'?action=products');let d=await r.json();products=d.products||[]}catch(e){products=[]}renderProducts()}
+function renderProducts(){let q=document.getElementById('search').value.toLowerCase();let list=products.filter(p=>(activeCategory==='सभी'||p.category===activeCategory)&&(`${p.name} ${p.shop} ${p.category}`).toLowerCase().includes(q));let sort=document.getElementById('sort').value;if(sort==='low')list.sort((a,b)=>a.price-b.price);if(sort==='high')list.sort((a,b)=>b.price-a.price);
+document.getElementById('products').innerHTML=list.length?list.map(p=>`<div class="card"><div class="pic">${p.image?`<img src="${esc(p.image)}" onerror="this.outerHTML='📦'">`:'📦'}</div><div class="info"><h3>${esc(p.name)}</h3><div class="price">₹${Number(p.price).toLocaleString('en-IN')}</div><div class="seller">${esc(p.shop||'स्थानीय दुकान')} · ${esc(p.category||'')}</div><button class="add" onclick="addToCart('${esc(String(p.id))}')">Add to Cart</button></div></div>`).join(''):'<p>अभी इस कैटेगरी में प्रोडक्ट उपलब्ध नहीं हैं। जल्द ही स्थानीय दुकानदारों के सामान जोड़े जाएंगे।</p>'}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function addToCart(id){cart[id]=(cart[id]||0)+1;document.getElementById('cartCount').textContent=Object.values(cart).reduce((a,b)=>a+b,0);renderCart()}
+function renderCart(){let items=products.filter(p=>cart[p.id]);let total=items.reduce((s,p)=>s+Number(p.price)*cart[p.id],0);document.getElementById('cartItems').innerHTML=items.length?items.map(p=>`<div class="row"><div><b>${esc(p.name)}</b><div class="small">₹${p.price} × ${cart[p.id]}</div></div><div><button class="secondary" onclick="qty('${p.id}',-1)">−</button> ${cart[p.id]} <button class="secondary" onclick="qty('${p.id}',1)">+</button></div></div>`).join(''):'Cart खाली है।';document.getElementById('total').textContent='कुल: ₹'+total.toLocaleString('en-IN')}
+function qty(id,n){cart[id]+=n;if(cart[id]<=0)delete cart[id];document.getElementById('cartCount').textContent=Object.values(cart).reduce((a,b)=>a+b,0);renderCart()}
+async function placeOrder(){let name=document.getElementById('cName').value.trim(),phone=document.getElementById('cPhone').value.trim(),area=document.getElementById('cArea').value.trim(),address=document.getElementById('cAddress').value.trim();let items=products.filter(p=>cart[p.id]).map(p=>({id:p.id,name:p.name,price:Number(p.price),qty:cart[p.id],shop:p.shop}));if(!items.length)return alert('Cart में सामान जोड़ें।');if(!name||!/^[6-9]\d{9}$/.test(phone)||!area||!address)return alert('नाम, सही 10 अंकों का मोबाइल नंबर और पूरा पता भरें।');let msg=document.getElementById('checkoutMsg');msg.textContent='ऑर्डर भेजा जा रहा है...';try{let d=await api('placeOrder',{customer:{name,phone,area,address},payment:document.getElementById('payment').value,items,total:items.reduce((s,x)=>s+x.price*x.qty,0)});if(!d.ok)throw new Error(d.message||'ऑर्डर नहीं हुआ');msg.textContent='ऑर्डर सफल! आपका Order ID: '+d.orderId;msg.className='success';cart={};document.getElementById('cartCount').textContent='0';renderCart()}catch(e){msg.textContent=e.message}}
+async function addProduct(){let data={pin:document.getElementById('sPin').value,shop:document.getElementById('sShop').value,phone:document.getElementById('sPhone').value,name:document.getElementById('pName').value,category:document.getElementById('pCategory').value,price:document.getElementById('pPrice').value,image:document.getElementById('pImage').value,stock:document.getElementById('pStock').value};let m=document.getElementById('sellerMsg');try{let d=await api('addProduct',data);if(!d.ok)throw new Error(d.message);m.textContent='प्रोडक्ट सबमिट हो गया। एडमिन की मंजूरी के बाद दिखेगा।';m.className='success'}catch(e){m.textContent=e.message}}
+async function loadOrders(){let box=document.getElementById('orders');box.textContent='लोड हो रहा है...';try{let d=await api('listOrders',{pin:document.getElementById('aPin').value});if(!d.ok)throw new Error(d.message);box.innerHTML=d.orders.length?d.orders.map(o=>`<div class="orderrow"><div><b>${esc(o.orderId)}</b> · ${esc(o.name)} (${esc(o.phone)})<div class="small">${esc(o.address)} · ${esc(o.payment)} · ₹${o.total}<br>${esc(o.items)}</div></div><div><select id="st${esc(o.orderId)}"><option ${o.status==='Pending'?'selected':''}>Pending</option><option ${o.status==='Confirmed'?'selected':''}>Confirmed</option><option ${o.status==='Out for delivery'?'selected':''}>Out for delivery</option><option ${o.status==='Delivered'?'selected':''}>Delivered</option><option ${o.status==='Cancelled'?'selected':''}>Cancelled</option></select><button class="primary" onclick="updateStatus('${esc(o.orderId)}')">Update</button></div></div>`).join(''):'अभी कोई ऑर्डर नहीं है।'}catch(e){box.textContent=e.message}}
+async function updateStatus(orderId){try{let status=document.getElementById('st'+orderId).value;let d=await api('updateOrder',{pin:document.getElementById('aPin').value,orderId,status});if(!d.ok)throw new Error(d.message);alert('Order status update हो गया।')}catch(e){alert(e.message)}}
+loadProducts();
+</script>
+</body></html>
